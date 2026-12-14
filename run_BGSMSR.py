@@ -16,13 +16,11 @@ from logging import getLogger
 
 from recbole.config import Config
 from recbole.data import create_dataset, data_preparation
-from recbole.data.transform import construct_transform
 from recbole.utils import (
     init_logger,
     get_trainer,
     init_seed,
     set_color,
-    get_flops,
 )
 
 MODEL_NAME = "BGSMSR"
@@ -52,12 +50,11 @@ def run_recbole(model, dataset, config_file_list, saved=True):
     model = model_class(config, train_data._dataset).to(config["device"])
     logger.info(model)
 
-    transform = construct_transform(config)
-    try:
-        flops = get_flops(model, dataset, config["device"], logger, transform)
-        logger.info(set_color("FLOPs", "blue") + f": {flops}")
-    except Exception as exc:  # thop 缺失或自定义算子无统计规则时不中断训练
-        logger.info(set_color("FLOPs", "blue") + f": skipped ({type(exc).__name__})")
+    # Note: RecBole's built-in get_flops() is intentionally NOT called here.
+    # thop cannot profile this model (complex-valued FFT / phase calibration),
+    # and under PyTorch 2.2 it terminates the process with an access violation
+    # instead of raising an exception. Reporting FLOPs is not needed to
+    # reproduce the results.
 
     trainer = get_trainer(config["MODEL_TYPE"], config["model"])(config, model)
 
