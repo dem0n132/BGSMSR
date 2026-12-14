@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# 训练产物（不要提交）
+log/
+log_tensorboard/
+saved/
+runs/
+*.pth
+*.ckpt
+*.log
+
+# 数据集与特征（体积大，改用 Release / Zenodo 分发，见 README）
+dataset/
