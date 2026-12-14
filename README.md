@@ -2,42 +2,68 @@
 
 Official implementation of **BGSMSR**: multimodal sequential recommendation with behavior-guided spectral filtering, phase calibration and collaborative spectrum retrieval.
 
-## 环境配置
+## Environment Setup
 
-Python 3.10，PyTorch 2.2.0 + CUDA 12.1。
+Python 3.10, PyTorch 2.2.0 + CUDA 12.1.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-`requirements.txt` 已包含 `recbole==1.2.1`，使用 PyPI 官方版本即可，仓库内无需额外放置 RecBole 源码副本。
+`requirements.txt` includes `recbole==1.2.1`. Please use the official PyPI release; no bundled copy of RecBole is required inside this repository.
 
-## 文件结构
+## File Structure
 
 ```
 BGSMSR/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── run_BGSMSR.py                # 运行入口
+├── run_BGSMSR.py                # training & evaluation entry
 ├── recbole_model/
 │   ├── __init__.py
-│   └── BGSMSR.py                # 模型实现
+│   └── BGSMSR.py                # model implementation
 ├── config/
-│   ├── data.yaml                # 数据与评测通用配置
+│   ├── data.yaml                # general data & evaluation settings
 │   └── BGSMSR_{Beauty,Games,Toys}.yaml
-└── dataset/
+└── dataset/                     # put the downloaded data here
     ├── Beauty/
     │   ├── Beauty.inter
     │   ├── txt_emb.pt
     │   └── img_emb.pt
-    ├── Games/                   # 结构同 Beauty
-    └── Toys/                    # 结构同 Beauty
+    ├── Games/                   # same layout as Beauty
+    └── Toys/                    # same layout as Beauty
 ```
 
-数据集需自备：`<Dataset>.inter` 为 `user_id  item_id  timestamp` 三列（tab 分隔），`txt_emb.pt` / `img_emb.pt` 为 768 维预提取的文本与图像特征。解压后放入 `dataset/<Dataset>/` 即可运行。
+## Data Preparation
 
-## 运行
+The preprocessed data splits and pre-extracted multimodal features for Beauty, Games and Toys are publicly available at:
+
+> **Google Drive**: <https://drive.google.com/drive/folders/1otLQbIquJWtpYq5O8ZdkjBrghrloy8S5?usp=sharing>
+
+Download the package and place the three dataset folders under `dataset/`:
+
+```
+dataset/
+├── Beauty/
+│   ├── Beauty.inter
+│   ├── txt_emb.pt
+│   └── img_emb.pt
+├── Games/
+│   ├── Games.inter
+│   ├── txt_emb.pt
+│   └── img_emb.pt
+└── Toys/
+    ├── Toys.inter
+    ├── txt_emb.pt
+    └── img_emb.pt
+```
+
+Each `<Dataset>.inter` file is tab-separated with three columns, `user_id`, `item_id`, `timestamp`; `txt_emb.pt` and `img_emb.pt` store 768-dimensional pre-extracted text and image features.
+
+The original Amazon Reviews dataset is publicly available at <https://jmcauley.ucsd.edu/data/amazon/>.
+
+## Run
 
 ```bash
 python run_BGSMSR.py Beauty
@@ -45,4 +71,4 @@ python run_BGSMSR.py Games
 python run_BGSMSR.py Toys
 ```
 
-验证指标为 NDCG@20，早停耐心值 10；训练日志与 checkpoint 保存在 `log/`、`saved/` 目录。
+The validation metric is NDCG@20 with early-stopping patience 10. Training logs and checkpoints are saved to `log/` and `saved/` respectively.
