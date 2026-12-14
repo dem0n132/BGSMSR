@@ -73,6 +73,4 @@ python run_BGSMSR.py Toys
 
 The validation metric is NDCG@20 with early-stopping patience 10. Training logs and checkpoints are saved to `log/` and `saved/` respectively.
 
-The default training batch size is 2048 (1024 for Toys), which assumes a GPU with at least 8 GB memory. If you hit out-of-memory errors, lower `train_batch_size` in `config/BGSMSR_<Dataset>.yaml`.
-
 Note: the interaction file must be named `dataset/<Dataset>/<Dataset>.inter`. If the downloaded Toys split is named `Toys_and_Games.inter`, rename it to `Toys.inter` before running.
